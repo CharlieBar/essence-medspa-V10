@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeader from "../components/ui/SectionHeader.astro";
+---
+
+<BaseLayout
+  title="Gallery | Essence Medspa Chicago"
+  description="Preview the before-and-after gallery section planned for Essence Medspa."
+>
+  <section class="section-pad bg-warm-white">
+    <div class="site-container">
+      <SectionHeader
+        eyebrow="Gallery"
+        title="A gallery-ready route is now in place for before-and-after content."
+        subtitle="This page is intentionally light for now. It gives the site plan a destination for future visual proof content once approved imagery is available."
+      />
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {Array.from({ length: 6 }).map((_, index) => (
+          <div class="anim aspect-[4/5] rounded-[28px] border border-warm-gray-200 bg-[radial-gradient(circle_at_top,rgba(212,185,106,0.18),transparent_32%),linear-gradient(180deg,#faf6ef,#fdfcf9)] p-6">
+            <p class="text-[0.7rem] uppercase tracking-[0.18em] text-gold-500">Case study {index + 1}</p>
+            <div class="mt-4 h-full rounded-[22px] border border-dashed border-warm-gray-200"></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

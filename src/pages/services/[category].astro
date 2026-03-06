@@ -1,0 +1,211 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ServiceCard from "../../components/ui/ServiceCard.astro";
+import SectionHeader from "../../components/ui/SectionHeader.astro";
+import Breadcrumbs from "../../components/ui/Breadcrumbs.astro";
+import Button from "../../components/ui/Button.astro";
+import { categoryContent, categoryLabels, company, serviceArea } from "../../data/site";
+import { getConcerns, getPosts, getServices } from "../../lib/content";
+import { breadcrumbSchema, faqSchema, itemListSchema, webpageSchema } from "../../lib/schema";
+
+export async function getStaticPaths() {
+  return Object.keys(categoryLabels).map((category) => ({ params: { category } }));
+}
+
+const { category } = Astro.params;
+const slug = category ?? "";
+const label = categoryLabels[slug] ?? "Services";
+const content = categoryContent[slug];
+const allServices = await getServices();
+const services = allServices.filter((service) => service.data.category === slug);
+const relatedConcerns = (await getConcerns())
+  .filter((concern) => concern.data.services.some((item) => services.some((service) => service.slug === item)))
+  .slice(0, 4);
+const relatedPosts = (await getPosts())
+  .filter((post) => (post.data.relatedServices ?? []).some((item) => services.some((service) => service.slug === item)))
+  .slice(0, 3);
+
+const schema = [
+  webpageSchema({
+    title: content.metaTitle,
+    description: content.metaDescription,
+    url: `https://www.essence-medspa.com/services/${slug}/`,
+    about: `${label} in Chicago`,
+  }),
+  breadcrumbSchema([
+    { href: "/", label: "Home" },
+    { href: "/services/", label: "Services" },
+    { href: `/services/${slug}/`, label },
+  ]),
+  itemListSchema({
+    title: `${label} at Essence Medspa`,
+    url: `https://www.essence-medspa.com/services/${slug}/`,
+    items: services.map((service) => ({
+      name: service.data.title,
+      url: `https://www.essence-medspa.com/services/${service.data.category}/${service.slug}/`,
+    })),
+  }),
+  faqSchema(content.seoQuestions),
+];
+---
+
+<BaseLayout
+  title={content.metaTitle}
+  description={content.metaDescription}
+  schema={schema}
+>
+  <section class="relative overflow-hidden text-cream mesh-glow">
+    <div class="drift-grid absolute inset-0 opacity-30"></div>
+    <div class="absolute left-[-4rem] top-24 h-40 w-40 rounded-full bg-gold-500/10 blur-3xl float-slow"></div>
+    <div class="absolute right-[-2rem] top-36 h-56 w-56 rounded-full bg-emerald-400/10 blur-3xl float-delay"></div>
+    <div class="site-container section-pad relative grid gap-10 xl:grid-cols-[1.02fr_0.98fr] xl:items-end">
+      <div class="anim">
+        <Breadcrumbs
+          dark
+          items={[
+            { href: "/", label: "Home" },
+            { href: "/services", label: "Services" },
+            { href: `/services/${slug}/`, label },
+          ]}
+        />
+        <p class="mt-5 text-eyebrow uppercase tracking-[0.3em] text-gold-300">{content.eyebrow}</p>
+        <h1 class="mt-5 max-w-4xl font-display text-hero leading-[0.9] text-balance">{content.heroTitle}</h1>
+        <p class="mt-6 max-w-2xl text-lg leading-9 text-cream/74">{content.heroDescription}</p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <Button href="/services" text="Back to all services" variant="outline" />
+          <Button href="#category-services" text={`Explore ${label}`} />
+        </div>
+      </div>
+      <div class="anim-stagger grid gap-4 md:grid-cols-2">
+        <div class="rounded-[30px] border border-cream/10 bg-cream/5 p-6 backdrop-blur-sm">
+          <p class="text-sm uppercase tracking-[0.18em] text-gold-300">Live treatments</p>
+          <p class="mt-4 font-display text-6xl">{services.length}</p>
+          <p class="mt-3 text-sm leading-7 text-cream/68">Each page now includes deeper FAQs, stronger metadata, related-service links, and richer on-page copy.</p>
+        </div>
+        <div class="rounded-[30px] bg-cream p-6 text-warm-gray-900 shadow-[0_28px_70px_rgba(0,0,0,0.18)]">
+          <p class="text-sm uppercase tracking-[0.18em] text-gold-500">Category role</p>
+          <p class="mt-4 font-display text-4xl leading-none">{content.introTitle}</p>
+        </div>
+        <div class="luxury-panel-dark rounded-[30px] border border-cream/10 p-6 md:col-span-2">
+          <p class="text-sm uppercase tracking-[0.18em] text-gold-300">Ideal for</p>
+          <div class="mt-5 grid gap-3 sm:grid-cols-3">
+            {content.idealFor.map((item) => (
+              <div class="rounded-[20px] border border-cream/8 bg-cream/5 px-4 py-3 text-sm leading-7 text-cream/72">{item}</div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-cream">
+    <div class="site-container grid gap-8 xl:grid-cols-[0.85fr_1.15fr]">
+      <div class="anim rounded-[34px] border border-warm-gray-200 bg-[linear-gradient(160deg,#fffdfa,#f4ebdd)] p-8 shadow-[0_20px_50px_rgba(15,28,20,0.05)]">
+        <p class="text-eyebrow uppercase tracking-[0.26em] text-gold-500">Why this category matters</p>
+        <h2 class="mt-4 font-display text-section leading-tight text-balance">{content.introTitle}</h2>
+        <p class="mt-5 text-base leading-8 text-warm-gray-700">{content.introBody}</p>
+      </div>
+      <div class="anim-stagger grid gap-5 md:grid-cols-3">
+        {content.highlights.map((item) => (
+          <div class="rounded-[30px] border border-warm-gray-200 bg-warm-white p-6 shadow-[0_18px_40px_rgba(15,28,20,0.04)]">
+            <p class="text-[0.7rem] uppercase tracking-[0.18em] text-gold-500">Highlight</p>
+            <h3 class="mt-3 font-display text-3xl leading-tight text-warm-gray-900">{item.title}</h3>
+            <p class="mt-4 text-sm leading-7 text-warm-gray-700">{item.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="category-services" class="section-pad bg-warm-white">
+    <div class="site-container">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <SectionHeader
+          eyebrow="Live treatments"
+          title={`Explore every ${label.toLowerCase()} option currently published.`}
+          subtitle="These cards route into individual treatment pages with richer body copy, direct-answer FAQs, local metadata, and related-service crosslinks."
+          centered={false}
+        />
+        <div class="rounded-[24px] border border-warm-gray-200 bg-cream px-5 py-4 text-sm leading-7 text-warm-gray-700">
+          Serving guests across {company.city}, especially {serviceArea.neighborhoods.slice(0, 3).join(", ")} and nearby North Side neighborhoods.
+        </div>
+      </div>
+      <div class="anim-stagger mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {services.map((service) => (
+          <ServiceCard
+            href={`/services/${service.data.category}/${service.slug}/`}
+            title={service.data.title}
+            description={service.data.shortDescription}
+            price={service.data.price}
+            duration={service.data.duration}
+            category={service.data.category}
+            badge={service.data.badge}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-emerald-950 text-cream">
+    <div class="site-container grid gap-8 xl:grid-cols-[0.88fr_1.12fr]">
+      <div class="anim luxury-panel-dark rounded-[34px] p-8">
+        <p class="text-eyebrow uppercase tracking-[0.26em] text-gold-300">Local SEO value</p>
+        <h2 class="mt-4 font-display text-section leading-tight text-balance">
+          This page gives search engines a stronger category hub for {label.toLowerCase()} in {company.city}.
+        </h2>
+        <p class="mt-5 text-base leading-8 text-cream/68">
+          Instead of acting like a thin archive, the page now explains what belongs in this category, who it serves, and how it relates to local treatment intent across {serviceArea.primaryNeighborhood} and surrounding neighborhoods.
+        </p>
+      </div>
+      <div class="anim-stagger grid gap-5 sm:grid-cols-2">
+        {relatedConcerns.map((concern) => (
+          <a href={`/concerns/${concern.slug}/`} class="rounded-[28px] border border-cream/10 bg-cream/4 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold-500/30">
+            <p class="text-[0.7rem] uppercase tracking-[0.18em] text-gold-300">Related concern</p>
+            <h3 class="mt-3 font-display text-3xl leading-tight text-cream">{concern.data.title}</h3>
+            <p class="mt-4 text-sm leading-7 text-cream/68">{concern.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {relatedPosts.length > 0 && (
+    <section class="section-pad bg-cream">
+      <div class="site-container">
+        <SectionHeader
+          eyebrow="Related reading"
+          title={`Educational content that supports ${label.toLowerCase()} discovery and treatment comparison.`}
+          subtitle="These articles reinforce internal linking and give guests extra guidance before booking."
+        />
+        <div class="anim-stagger mt-12 grid gap-5 lg:grid-cols-3">
+          {relatedPosts.map((post) => (
+            <a href={`/blog/${post.slug}/`} class="rounded-[28px] border border-warm-gray-200 bg-warm-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-[0_24px_60px_rgba(15,28,20,0.06)]">
+              <p class="text-[0.7rem] uppercase tracking-[0.18em] text-gold-500">{post.data.category.replaceAll("-", " ")}</p>
+              <h3 class="mt-3 font-display text-3xl leading-tight text-warm-gray-900">{post.data.title}</h3>
+              <p class="mt-4 text-sm leading-7 text-warm-gray-700">{post.data.description}</p>
+              <span class="mt-6 inline-flex text-[0.75rem] uppercase tracking-[0.14em] text-emerald-700">Read article -&gt;</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section-pad bg-warm-white">
+    <div class="site-container">
+      <SectionHeader
+        eyebrow="Category FAQ"
+        title={`Direct answers about ${label.toLowerCase()} before the visitor ever chooses a specific treatment.`}
+        subtitle="This section improves scannability, trust, and machine-readable answer coverage."
+      />
+      <div class="anim-stagger mt-12 grid gap-5 lg:grid-cols-3">
+        {content.seoQuestions.map((item) => (
+          <div class="rounded-[28px] border border-warm-gray-200 bg-cream p-7 shadow-[0_18px_40px_rgba(15,28,20,0.04)]">
+            <h3 class="font-display text-3xl leading-tight text-warm-gray-900">{item.question}</h3>
+            <p class="mt-4 text-sm leading-7 text-warm-gray-700">{item.answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

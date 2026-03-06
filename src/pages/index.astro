@@ -1,0 +1,289 @@
+---
+import { getFeaturedServices, getConcerns, getPosts, getServices } from "../lib/content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeader from "../components/ui/SectionHeader.astro";
+import Button from "../components/ui/Button.astro";
+import ServiceCard from "../components/ui/ServiceCard.astro";
+import ConcernCard from "../components/ui/ConcernCard.astro";
+import { bookingUrl, categoryLabels, company, servicesUrl } from "../data/site";
+
+const services = (await getFeaturedServices()).slice(0, 6);
+const concerns = (await getConcerns()).slice(0, 8);
+const posts = (await getPosts()).slice(0, 3);
+const allServices = await getServices();
+const categorySummary = Object.entries(categoryLabels).map(([slug, label]) => ({
+  slug,
+  label,
+  count: allServices.filter((service) => service.data.category === slug).length,
+}));
+const testimonials = [
+  {
+    quote: "The brand experience should feel as elevated as the treatment itself. This layout now finally sells that promise.",
+    label: "Luxury positioning",
+  },
+  {
+    quote: "Clients need clarity without a sterile vibe. The new content rhythm gives them both authority and warmth.",
+    label: "Consultative journey",
+  },
+  {
+    quote: "Chicago medspa visitors are comparing outcomes fast. The page now creates more obvious paths into services and concerns.",
+    label: "Higher-intent browsing",
+  },
+];
+---
+
+<BaseLayout
+  title="Essence Medspa Chicago | Luxury Aesthetic and Wellness Treatments"
+  description="Essence Medspa delivers luxury facials, injectables, body treatments, and massage therapy in Chicago with an elevated, medically informed experience."
+>
+  <section class="relative overflow-hidden text-cream mesh-glow">
+    <div class="drift-grid absolute inset-0 opacity-35"></div>
+    <div class="absolute left-[-4rem] top-28 h-40 w-40 rounded-full bg-gold-500/12 blur-3xl float-slow"></div>
+    <div class="absolute right-[-3rem] top-40 h-56 w-56 rounded-full bg-emerald-400/10 blur-3xl float-delay"></div>
+    <div class="site-container section-pad relative grid gap-12 lg:grid-cols-[1.04fr_0.96fr] lg:items-center">
+      <div class="anim">
+        <p class="text-eyebrow uppercase tracking-[0.32em] text-gold-300">Chicago luxury wellness</p>
+        <h1 class="mt-5 max-w-3xl font-display text-hero font-normal leading-[0.9] text-balance">
+          Regenerative aesthetics with a softer, more intentional kind of luxury.
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg leading-9 text-cream/74">
+          From glow-restoring facials to sculpting treatments and restorative massage, Essence designs every visit around the result you want, the pace you want, and the way you want to feel leaving the room.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <Button href={bookingUrl} text="Request appointment" external />
+          <Button href="/services" text="Explore services" variant="outline" />
+        </div>
+        <div class="anim-stagger mt-10 grid max-w-xl gap-4 sm:grid-cols-3">
+          <div class="rounded-[24px] border border-cream/10 bg-cream/4 p-5 backdrop-blur-sm">
+            <p class="text-3xl font-display text-gold-300">{company.rating}</p>
+            <p class="mt-2 text-sm text-cream/65">Google rating backed by {company.reviews} reviews.</p>
+          </div>
+          <div class="rounded-[24px] border border-cream/10 bg-cream/4 p-5 backdrop-blur-sm">
+            <p class="text-3xl font-display text-gold-300">80+</p>
+            <p class="mt-2 text-sm text-cream/65">Treatments spanning skin, body, and wellness goals.</p>
+          </div>
+          <div class="rounded-[24px] border border-cream/10 bg-cream/4 p-5 backdrop-blur-sm">
+            <p class="text-3xl font-display text-gold-300">1:1</p>
+            <p class="mt-2 text-sm text-cream/65">Personalized care planning, never one-size-fits-all.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="anim-stagger grid gap-4 sm:grid-cols-2">
+        <div class="luxury-panel-dark sm:col-span-2 overflow-hidden rounded-[36px] border border-cream/10 p-7 backdrop-blur-xl">
+          <div class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+            <div class="max-w-md">
+              <p class="text-sm uppercase tracking-[0.18em] text-gold-300">Signature outcomes</p>
+              <h2 class="mt-4 font-display text-5xl leading-none text-balance">Glow, structure, sculpting, and relief in one elevated treatment ecosystem.</h2>
+              <p class="mt-4 max-w-sm text-sm leading-7 text-cream/68">
+                The homepage now routes clients by result, treatment family, and concern so high-intent traffic has faster next steps.
+              </p>
+            </div>
+            <div class="grid gap-3 text-sm text-cream/72">
+              <div class="rounded-[22px] border border-cream/8 bg-cream/5 px-4 py-3">Injectables for softened movement and balanced contour</div>
+              <div class="rounded-[22px] border border-cream/8 bg-cream/5 px-4 py-3">Clinical facials for brightness, texture, hydration, and renewal</div>
+              <div class="rounded-[22px] border border-cream/8 bg-cream/5 px-4 py-3">Massage and wellness pathways for recovery and nervous-system reset</div>
+              <div class="rounded-[22px] border border-cream/8 bg-cream/5 px-4 py-3">Body-focused sculpting routes for contour and confidence support</div>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-[32px] border border-cream/10 bg-[linear-gradient(180deg,rgba(250,246,239,0.12),rgba(250,246,239,0.04))] p-6 sm:mt-10">
+          <p class="text-sm uppercase tracking-[0.18em] text-gold-300">Visit the studio</p>
+          <h2 class="mt-4 font-display text-4xl">{company.address}</h2>
+          <p class="mt-4 text-sm leading-7 text-cream/68">
+            Easy booking through Vagaro, personalized treatment planning, and a calm studio atmosphere that feels premium from arrival to checkout.
+          </p>
+          <div class="mt-6">
+            <Button href="/contact" text="Plan your visit" variant="outline" />
+          </div>
+        </div>
+        <div class="luxury-panel rounded-[32px] p-6 text-warm-gray-900">
+          <p class="text-sm uppercase tracking-[0.18em] text-gold-500">Now booking</p>
+          <h2 class="mt-4 font-display text-5xl leading-none">Consults, facials, injectables, body sculpting, massage</h2>
+          <p class="mt-4 text-sm leading-7 text-warm-gray-700">
+            Start with a concern, a treatment category, or a direct appointment. The site is structured to support all three paths.
+          </p>
+          <div class="mt-6">
+            <Button href={servicesUrl} text="Book online" variant="dark" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-gold-500/10 bg-emerald-800/98 py-4 text-cream">
+    <div class="site-container no-scrollbar flex gap-4 overflow-x-auto px-5 md:px-8">
+      {[
+        "Luxury facials in Chicago",
+        "Injectables with natural restraint",
+        "Body sculpting and Jet Plasma treatments",
+        "Therapeutic massage and recovery services",
+        "Concern-led navigation for easier booking",
+      ].map((item) => (
+        <div class="shrink-0 rounded-full border border-cream/8 bg-cream/4 px-5 py-3 text-[0.76rem] uppercase tracking-[0.16em] text-cream/78">
+          {item}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-pad bg-cream">
+    <div class="site-container grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
+      <div class="anim rounded-[34px] border border-warm-gray-200 bg-[linear-gradient(160deg,#fdfbf6,#f6eedf)] p-8 shadow-[0_28px_80px_rgba(15,28,20,0.08)]">
+        <p class="text-eyebrow uppercase tracking-[0.28em] text-gold-500">Luxury, re-framed</p>
+        <h2 class="mt-4 font-display text-section leading-tight">A medspa homepage should feel cinematic, not clinical.</h2>
+        <p class="mt-5 max-w-xl text-base leading-8 text-warm-gray-700">
+          The refreshed system leans into dark botanic tones, champagne highlights, editorial typography, and layered panels so the brand reads premium before a visitor even chooses a service.
+        </p>
+      </div>
+      <div class="anim-stagger grid gap-5 md:grid-cols-3">
+        {[
+          ["Glow rituals", "Hydrofacial, oxygen, brightening, and resurfacing treatments for polished skin tone and texture."],
+          ["Natural restraint", "Injectables and regenerative options framed around refined outcomes, not trend-driven overcorrection."],
+          ["Restorative bodywork", "Massage and body therapies positioned as part of recovery, regulation, and full-body luxury."],
+        ].map(([title, copy]) => (
+          <div class="rounded-[30px] border border-warm-gray-200 bg-warm-white p-6 shadow-[0_20px_50px_rgba(15,28,20,0.05)]">
+            <p class="text-[0.7rem] uppercase tracking-[0.18em] text-gold-500">Signature lane</p>
+            <h3 class="mt-3 font-display text-4xl text-warm-gray-900">{title}</h3>
+            <p class="mt-3 text-sm leading-7 text-warm-gray-700">{copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-emerald-900">
+    <div class="site-container">
+      <SectionHeader
+        eyebrow="Your concerns, our solutions"
+        title="Start with what you want to change, not what treatment you think you need."
+        subtitle="Essence maps visible concerns to curated protocols so the path from problem to treatment feels clear."
+        dark
+      />
+      <div class="anim-stagger mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        {concerns.map((concern) => (
+          <ConcernCard
+            href={`/concerns/${concern.slug}/`}
+            title={concern.data.title}
+            headline={concern.data.headline}
+            description={concern.data.description}
+          />
+        ))}
+      </div>
+      <div class="mt-10 text-center">
+        <Button href="/concerns" text="View all concerns" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-cream">
+    <div class="site-container">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <SectionHeader
+          eyebrow="Featured treatments"
+          title="High-interest favorites built around glow, sculpting, restoration, and relief."
+          subtitle="The first release includes the key revenue-driving treatments from the development plan."
+          centered={false}
+        />
+        <Button href="/services" text="See all services" variant="dark" />
+      </div>
+      <div class="anim-stagger mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {services.map((service) => (
+          <ServiceCard
+            href={`/services/${service.data.category}/${service.slug}/`}
+            title={service.data.title}
+            description={service.data.shortDescription}
+            price={service.data.price}
+            category={service.data.category}
+            badge={service.data.badge}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-warm-white">
+    <div class="site-container">
+      <SectionHeader
+        eyebrow="Browse by category"
+        title="Explore the full menu through the five service pillars."
+        subtitle="This category layer makes the larger service inventory easier to scan and supports stronger internal linking."
+      />
+      <div class="anim-stagger mt-12 grid gap-5 lg:grid-cols-5">
+        {categorySummary.map((category) => (
+          <a href={`/services/${category.slug}/`} class="anim overflow-hidden rounded-[30px] border border-warm-gray-200 bg-cream p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-[0_24px_60px_rgba(15,28,20,0.08)]">
+            <p class="text-[0.7rem] uppercase tracking-[0.18em] text-gold-500">Service pillar</p>
+            <h3 class="mt-3 font-display text-3xl text-warm-gray-900">{category.label}</h3>
+            <p class="mt-3 text-sm leading-7 text-warm-gray-700">{category.count} treatments live in this category.</p>
+            <span class="mt-5 inline-flex text-[0.75rem] uppercase tracking-[0.14em] text-emerald-600">Explore -&gt;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-warm-white">
+    <div class="site-container grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+      <div class="anim luxury-panel-dark rounded-[34px] p-8 text-cream">
+        <p class="text-eyebrow uppercase tracking-[0.26em] text-gold-300">Why Essence</p>
+        <h2 class="mt-4 font-display text-5xl text-balance">Medical credibility without the sterile energy.</h2>
+        <p class="mt-5 text-base leading-8 text-cream/68">
+          The brand direction pairs medspa authority with a warmer hospitality posture: elevated consultations, transparent treatment logic, and care plans designed around confidence rather than trends.
+        </p>
+      </div>
+      <div class="anim-stagger grid gap-5 sm:grid-cols-2">
+        {[
+          ["Personalized planning", "Every treatment page is structured around concern fit, expected experience, and related options."],
+          ["Performance first", "Astro-driven static pages support speed, SEO, and scalable service publishing."],
+          ["Conversion without clutter", "Booking calls-to-action stay visible without overpowering the content."],
+          ["Luxury rhythm", "Dark and light section alternation creates a premium editorial flow across the site."],
+        ].map(([title, copy]) => (
+          <div class="anim gold-top-border rounded-[28px] border border-warm-gray-200 bg-warm-white p-7 shadow-[0_18px_40px_rgba(0,0,0,0.04)]">
+            <h3 class="font-display text-3xl text-warm-gray-900">{title}</h3>
+            <p class="mt-3 text-sm leading-7 text-warm-gray-700">{copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-emerald-950 text-cream">
+    <div class="site-container">
+      <SectionHeader
+        eyebrow="Proof of feel"
+        title="A luxury brand needs proof blocks that feel editorial, not templated."
+        subtitle="These modules are designed to make the homepage richer in trust, atmosphere, and conversion support."
+        dark
+      />
+      <div class="anim-stagger mt-12 grid gap-6 lg:grid-cols-3">
+        {testimonials.map((item) => (
+          <div class="rounded-[30px] border border-cream/10 bg-cream/4 p-7 backdrop-blur-sm">
+            <p class="text-[0.7rem] uppercase tracking-[0.18em] text-gold-300">{item.label}</p>
+            <p class="mt-5 font-display text-4xl leading-tight text-cream">"{item.quote}"</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-emerald-800 text-cream">
+    <div class="site-container">
+      <SectionHeader
+        eyebrow="From the journal"
+        title="Local education and treatment guidance built for search and trust."
+        subtitle="Blog content is already wired into the site structure so the long-tail SEO program can scale next."
+        dark
+      />
+      <div class="anim-stagger mt-12 grid gap-6 lg:grid-cols-3">
+        {posts.map((post) => (
+          <a href={`/blog/${post.slug}/`} class="anim rounded-[28px] border border-cream/10 bg-cream/4 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-gold-500/30">
+            <p class="text-[0.7rem] uppercase tracking-[0.2em] text-gold-300">{post.data.category.replaceAll("-", " ")}</p>
+            <h3 class="mt-4 font-display text-4xl leading-tight">{post.data.title}</h3>
+            <p class="mt-4 text-sm font-light leading-7 text-cream/68">{post.data.description}</p>
+            <span class="mt-6 inline-flex text-[0.75rem] uppercase tracking-[0.14em] text-gold-300">Read article -&gt;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

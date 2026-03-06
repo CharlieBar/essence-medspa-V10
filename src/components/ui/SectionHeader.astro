@@ -1,0 +1,25 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  subtitle?: string;
+  dark?: boolean;
+  centered?: boolean;
+}
+
+const { eyebrow, title, subtitle, dark = false, centered = true } = Astro.props;
+---
+
+<div class:list={[centered && "text-center", "anim"]}>
+  <p class:list={["text-eyebrow mb-3 uppercase tracking-[0.28em]", dark ? "text-gold-300" : "text-gold-500"]}>
+    {eyebrow}
+  </p>
+  <h2 class:list={["font-display text-section leading-tight text-balance", dark ? "text-cream" : "text-warm-gray-900"]}>
+    {title}
+  </h2>
+  {subtitle && (
+    <p class:list={["mt-4 max-w-2xl text-base font-light leading-8", centered && "mx-auto", dark ? "text-cream/65" : "text-warm-gray-500"]}>
+      {subtitle}
+    </p>
+  )}
+</div>

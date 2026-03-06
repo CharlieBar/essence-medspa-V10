@@ -1,0 +1,28 @@
+---
+interface Item {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  items: Item[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="space-y-4">
+  {items.map((item, index) => (
+    <details class="anim group overflow-hidden rounded-[24px] border border-warm-gray-200 bg-warm-white p-0 shadow-[0_16px_40px_rgba(15,28,20,0.04)] open:border-gold-300">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-display text-[1.1rem] text-warm-gray-900">
+        <span>{item.question}</span>
+        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-cream text-sm text-warm-gray-500 transition-colors duration-300 group-open:bg-emerald-700 group-open:text-cream">
+          {index + 1}
+        </span>
+      </summary>
+      <div class="px-6 pb-6 text-sm leading-7 text-warm-gray-700">
+        {item.answer}
+      </div>
+    </details>
+  ))}
+</div>

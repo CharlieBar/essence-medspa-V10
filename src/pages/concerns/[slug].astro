@@ -1,0 +1,187 @@
+---
+import { getEntry, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeader from "../../components/ui/SectionHeader.astro";
+import ServiceCard from "../../components/ui/ServiceCard.astro";
+import FaqList from "../../components/ui/FaqList.astro";
+import Button from "../../components/ui/Button.astro";
+import Breadcrumbs from "../../components/ui/Breadcrumbs.astro";
+import { bookingUrl, company, serviceArea } from "../../data/site";
+import { getConcerns } from "../../lib/content";
+import { breadcrumbSchema, faqSchema, webpageSchema } from "../../lib/schema";
+
+export async function getStaticPaths() {
+  const concerns = await getConcerns();
+  return concerns.map((concern) => ({
+    params: { slug: concern.slug },
+    props: { concern },
+  }));
+}
+
+const { concern } = Astro.props;
+const { Content } = await render(concern);
+const services = (await Promise.all(concern.data.services.map((slug: string) => getEntry("services", slug)))).filter(Boolean);
+const generatedFaqs = [
+  {
+    question: `What treatments are usually recommended for ${concern.data.title.toLowerCase()}?`,
+    answer: `At ${company.name}, clients researching ${concern.data.title.toLowerCase()} are commonly directed toward ${services.map((service) => service.data.title).join(", ")} depending on whether they need maintenance, correction, regenerative support, or a combination treatment strategy.`,
+  },
+  {
+    question: `How do I choose the right treatment for ${concern.data.title.toLowerCase()}?`,
+    answer: `The best approach depends on severity, treatment history, timing, budget, and whether your priority is fast visible change, gradual improvement, or a lower-commitment first step. A consultation helps narrow that down quickly so you do not book the wrong service category.`,
+  },
+  {
+    question: `Can I book a consultation for ${concern.data.title.toLowerCase()} near ${serviceArea.primaryNeighborhood}, Chicago?`,
+    answer: `Yes. ${company.name} is located at ${company.address} and serves ${serviceArea.neighborhoods.slice(0, 6).join(", ")}, and surrounding suburbs. This page is designed to support local searchers looking for clearer treatment guidance before booking.`,
+  },
+];
+const mergedFaqs = [...concern.data.faqs, ...generatedFaqs].slice(0, 6);
+const breadcrumbs = [
+  { href: "/", label: "Home" },
+  { href: "/concerns", label: "Concerns" },
+  { href: `/concerns/${concern.slug}/`, label: concern.data.title },
+];
+const pageTitle = concern.data.metaTitle ?? `${concern.data.title} Treatment Options in Chicago | Essence Medspa`;
+const pageDescription =
+  concern.data.metaDescription ??
+  `${concern.data.description} Explore treatment options, FAQs, and booking support at Essence Medspa in ${serviceArea.primaryNeighborhood}, Chicago.`;
+const pageUrl = new URL(`/concerns/${concern.slug}/`, Astro.site).toString();
+const pageSchemas = [
+  breadcrumbSchema(breadcrumbs),
+  webpageSchema({
+    title: pageTitle,
+    description: pageDescription,
+    url: pageUrl,
+    about: concern.data.title,
+  }),
+  faqSchema(mergedFaqs),
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  schema={pageSchemas}
+>
+  <section class="relative overflow-hidden bg-emerald-900 text-cream">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(212,185,106,0.18),transparent_28%),radial-gradient(circle_at_80%_20%,rgba(45,138,102,0.18),transparent_22%),linear-gradient(180deg,rgba(10,33,24,0.8),rgba(10,33,24,0.98))]"></div>
+    <div class="drift-grid absolute inset-0 opacity-25"></div>
+    <div class="site-container section-pad relative grid gap-10 lg:grid-cols-[1fr_0.78fr] lg:items-end">
+      <div class="anim">
+        <Breadcrumbs
+          dark
+          items={breadcrumbs}
+        />
+        <p class="mt-5 text-eyebrow uppercase tracking-[0.26em] text-gold-300">Concern focus</p>
+        <h1 class="mt-5 font-display text-hero leading-[0.96] text-balance">{concern.data.headline}</h1>
+        <p class="mt-5 max-w-2xl text-lg leading-9 text-cream/72">{concern.data.description}</p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <Button href={bookingUrl} text="Book a consultation" external />
+          <Button href="/services" text="Compare treatments" variant="outline" />
+        </div>
+      </div>
+      <div class="anim-stagger rounded-[34px] border border-cream/10 bg-cream/5 p-8 shadow-[0_28px_80px_rgba(0,0,0,0.2)] backdrop-blur-xl">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-[24px] border border-cream/10 bg-cream/4 p-5">
+            <p class="text-sm uppercase tracking-[0.16em] text-gold-300">Mapped solutions</p>
+            <p class="mt-4 font-display text-6xl">{services.length}</p>
+          </div>
+          <div class="rounded-[24px] border border-cream/10 bg-cream/4 p-5">
+            <p class="text-sm uppercase tracking-[0.16em] text-gold-300">Local relevance</p>
+            <p class="mt-4 font-display text-4xl">{serviceArea.primaryNeighborhood}</p>
+          </div>
+        </div>
+        <div class="mt-5 rounded-[24px] border border-gold-500/16 bg-[linear-gradient(135deg,rgba(250,246,239,0.08),rgba(250,246,239,0.02))] p-5">
+          <p class="text-sm leading-7 text-cream/68">
+            {concern.data.summary ??
+              `This concern page is designed to explain ${concern.data.title.toLowerCase()}, recommend the right treatments, and reduce friction between research and booking for Chicago-area clients.`}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-cream">
+    <div class="site-container grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+      <div class="anim">
+        <SectionHeader eyebrow="Understanding the concern" title={`What causes ${concern.data.title.toLowerCase()} and what helps?`} subtitle="Concern pages now support richer educational copy, local context, treatment recommendations, and FAQs." centered={false} />
+        <div class="mt-8 grid gap-4">
+          <div class="rounded-[26px] border border-warm-gray-200 bg-warm-white p-6 shadow-[0_16px_40px_rgba(15,28,20,0.04)]">
+            <p class="text-[0.72rem] uppercase tracking-[0.18em] text-gold-500">Common contributors</p>
+            <ul class="mt-4 space-y-3 text-sm leading-7 text-warm-gray-700">
+              {(concern.data.causes ?? ["Skin history, anatomy, lifestyle stress, and treatment timing can all play a role."]).map((item: string) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div class="rounded-[26px] border border-warm-gray-200 bg-warm-white p-6 shadow-[0_16px_40px_rgba(15,28,20,0.04)]">
+            <p class="text-[0.72rem] uppercase tracking-[0.18em] text-gold-500">Treatment goals</p>
+            <ul class="mt-4 space-y-3 text-sm leading-7 text-warm-gray-700">
+              {(concern.data.treatmentGoals ?? ["Improve visible appearance, support confidence, and choose an option matched to your comfort level."]).map((item: string) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="rich-copy anim rounded-[30px] border border-warm-gray-200 bg-warm-white p-8 shadow-[0_18px_50px_rgba(0,0,0,0.04)]">
+        <Content />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-warm-white">
+    <div class="site-container grid gap-8 lg:grid-cols-[1fr_0.95fr] lg:items-center">
+      <div class="anim luxury-panel-dark rounded-[32px] p-8 text-cream">
+        <p class="text-eyebrow uppercase tracking-[0.26em] text-gold-300">Chicago context</p>
+        <h2 class="mt-4 font-display text-5xl text-balance">A concern page should explain the issue before it sells the solution.</h2>
+        <p class="mt-5 text-base leading-8 text-cream/68">
+          {concern.data.localNote ??
+            `${company.name} serves ${serviceArea.neighborhoods.slice(0, 5).join(", ")}, and nearby suburbs, so this page is written to help local visitors compare treatment paths quickly and book with context.`}
+        </p>
+      </div>
+      <div class="anim-stagger grid gap-4">
+        {[
+          `Located at ${company.address} with direct online booking.`,
+          `Useful if you are searching for ${concern.data.title.toLowerCase()} treatment options near ${serviceArea.primaryNeighborhood}, Chicago.`,
+          `Best next step: compare the services below, then book a consultation if you need help choosing.`,
+        ].map((item) => (
+          <div class="rounded-[24px] border border-warm-gray-200 bg-cream p-5 text-sm leading-7 text-warm-gray-700 shadow-[0_16px_40px_rgba(15,28,20,0.04)]">
+            {item}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-warm-white">
+    <div class="site-container">
+      <SectionHeader
+        eyebrow="Recommended services"
+        title={`Treatments often chosen for ${concern.data.title.toLowerCase()}`}
+        subtitle="Every card below routes into the dynamic service detail template."
+      />
+      <div class="anim-stagger mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {services.map((service) => (
+          <ServiceCard
+            href={`/services/${service.data.category}/${service.slug}/`}
+            title={service.data.title}
+            description={service.data.shortDescription}
+            price={service.data.price}
+            category={service.data.category}
+            badge={service.data.badge}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-cream">
+    <div class="site-container">
+      <SectionHeader eyebrow="FAQs" title={`Common questions about ${concern.data.title.toLowerCase()} in Chicago`} subtitle="Concern FAQs help connect informational intent to treatment discovery and local booking intent." />
+      <div class="mx-auto mt-12 max-w-4xl">
+        <FaqList items={mergedFaqs} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

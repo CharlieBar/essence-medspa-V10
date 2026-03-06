@@ -1,0 +1,26 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  headline: string;
+  description: string;
+}
+
+const { href, title, headline, description } = Astro.props;
+---
+
+<a
+  href={href}
+  class="group anim relative flex min-h-[320px] overflow-hidden rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(18,63,46,0.54),rgba(7,18,14,0.98)),radial-gradient(circle_at_top,rgba(212,185,106,0.18),transparent_38%)] p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-300/20 hover:shadow-card-dark"
+>
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(212,185,106,0.16),transparent_30%),radial-gradient(circle_at_80%_20%,rgba(45,138,102,0.18),transparent_26%)]"></div>
+  <div class="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-[linear-gradient(135deg,transparent,rgba(212,185,106,0.1),transparent)]"></div>
+  <div class="relative mt-auto">
+    <p class="text-[0.72rem] uppercase tracking-[0.2em] text-gold-200">{title}</p>
+    <h3 class="mt-2 font-display text-[2rem] leading-tight text-cream">{headline}</h3>
+    <p class="mt-3 max-w-sm text-sm leading-7 text-cream/74">{description}</p>
+    <span class="mt-5 inline-flex text-[0.78rem] uppercase tracking-[0.14em] text-gold-300 transition-transform duration-300 group-hover:translate-x-1">
+      Find solution -&gt;
+    </span>
+  </div>
+</a>

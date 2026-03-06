@@ -1,0 +1,63 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeader from "../components/ui/SectionHeader.astro";
+import Button from "../components/ui/Button.astro";
+import { bookingUrl } from "../data/site";
+---
+
+<BaseLayout
+  title="About Essence Medspa | Chicago Medspa and Wellness Studio"
+  description="Learn about Essence Medspa's approach to luxury aesthetics, wellness therapies, and personalized care in Chicago."
+>
+  <section class="section-pad bg-emerald-900 text-cream">
+    <div class="site-container grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
+      <div class="anim">
+        <p class="text-eyebrow uppercase tracking-[0.28em] text-gold-300">About Essence</p>
+        <h1 class="mt-5 font-display text-hero leading-[0.96] text-balance">A medspa experience designed to feel restorative before the treatment even begins.</h1>
+      </div>
+      <p class="anim max-w-2xl text-lg font-light leading-9 text-cream/70">
+        Essence blends regenerative aesthetics, advanced facials, body contouring, and massage therapy inside a more intimate hospitality-led setting. The goal is not just visible improvement. It is a calmer, more confident version of your routine.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-pad bg-cream">
+    <div class="site-container">
+      <SectionHeader
+        eyebrow="What sets us apart"
+        title="Luxury atmosphere, medically informed treatment logic, and consultative care."
+        subtitle="The site build mirrors the same priorities the studio should communicate in person."
+      />
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+        {[
+          ["Clinical yet warm", "Deep emerald tones, cream surfaces, and editorial typography signal trust without looking generic or overly clinical."],
+          ["Treatment-first clarity", "Each service is organized around concern fit, outcomes, benefits, expectations, and booking prompts."],
+          ["Built to scale", "Content collections support the 80+ service pages, 8 concern pages, and 25+ blog posts outlined in the development plan."],
+        ].map(([title, copy]) => (
+          <div class="anim gold-top-border rounded-[28px] border border-warm-gray-200 bg-warm-white p-8">
+            <h2 class="font-display text-4xl">{title}</h2>
+            <p class="mt-4 text-sm font-light leading-7 text-warm-gray-500">{copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-warm-white">
+    <div class="site-container grid gap-6 lg:grid-cols-[0.7fr_1.3fr]">
+      <div class="anim rounded-[30px] bg-[linear-gradient(180deg,#11402f,#0a2118)] p-8 text-cream">
+        <p class="text-sm uppercase tracking-[0.2em] text-gold-300">Care philosophy</p>
+        <h2 class="mt-4 font-display text-5xl">Confidence should look like you, only more rested.</h2>
+      </div>
+      <div class="anim rounded-[30px] border border-warm-gray-200 bg-cream p-8">
+        <div class="rich-copy">
+          <p>Essence is being positioned around natural refinement rather than aggressive transformation. That creates room for facial rejuvenation, injectables, skin resurfacing, body sculpting, wellness infusions, and massage to feel connected inside one premium system.</p>
+          <p>The website foundation already supports that structure: concern-based discovery, category-level service organization, and a publishing model that can expand without redesigning the architecture later.</p>
+        </div>
+        <div class="mt-8">
+          <Button href={bookingUrl} text="Book a consultation" external />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

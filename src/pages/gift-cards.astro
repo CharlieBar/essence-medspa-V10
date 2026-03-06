@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeader from "../components/ui/SectionHeader.astro";
+import Button from "../components/ui/Button.astro";
+import { bookingUrl, productsUrl } from "../data/site";
+---
+
+<BaseLayout
+  title="Gift Cards | Essence Medspa Chicago"
+  description="Purchase gift cards and wellness gifts from Essence Medspa in Chicago."
+>
+  <section class="section-pad bg-emerald-900 text-cream">
+    <div class="site-container grid gap-10 lg:grid-cols-[1fr_0.75fr] lg:items-center">
+      <div class="anim">
+        <p class="text-eyebrow uppercase tracking-[0.28em] text-gold-300">Gift cards</p>
+        <h1 class="mt-5 font-display text-hero leading-[0.96] text-balance">Give someone the luxury of glow, sculpting, recovery, or pure exhale.</h1>
+        <p class="mt-5 max-w-2xl text-lg font-light leading-9 text-cream/70">
+          Gift cards are a clean conversion page for seasonal campaigns, birthdays, bridal gifting, and wellness-first occasions.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <Button href={productsUrl} text="Shop products" external />
+          <Button href={bookingUrl} text="Book a treatment" variant="outline" external />
+        </div>
+      </div>
+      <div class="anim rounded-[32px] border border-cream/10 bg-cream/5 p-8">
+        <SectionHeader
+          eyebrow="Ideal for"
+          title="Birthdays, bridal prep, thank-you gifts, and self-care that feels more elevated than another candle."
+          dark
+          centered={false}
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

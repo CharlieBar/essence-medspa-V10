@@ -1,0 +1,104 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeader from "../../components/ui/SectionHeader.astro";
+import Button from "../../components/ui/Button.astro";
+import Breadcrumbs from "../../components/ui/Breadcrumbs.astro";
+import ServiceCard from "../../components/ui/ServiceCard.astro";
+import { bookingUrl, blogCategoryLabels } from "../../data/site";
+import { getPosts } from "../../lib/content";
+import { getEntry } from "astro:content";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const relatedServices = (await Promise.all((post.data.relatedServices ?? []).map((slug: string) => getEntry("services", slug)))).filter(Boolean);
+---
+
+<BaseLayout
+  title={post.data.metaTitle ?? `${post.data.title} | Essence Medspa`}
+  description={post.data.metaDescription ?? post.data.description}
+>
+  <article>
+    <section class="relative overflow-hidden bg-emerald-900 text-cream">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(212,185,106,0.18),transparent_28%),radial-gradient(circle_at_80%_20%,rgba(45,138,102,0.18),transparent_22%),linear-gradient(180deg,rgba(10,33,24,0.8),rgba(10,33,24,0.98))]"></div>
+      <div class="drift-grid absolute inset-0 opacity-25"></div>
+      <div class="site-container section-pad relative max-w-4xl">
+        <Breadcrumbs
+          dark
+          items={[
+            { href: "/", label: "Home" },
+            { href: "/blog", label: "Blog" },
+            { href: `/blog/${post.data.category}/`, label: blogCategoryLabels[post.data.category] },
+            { href: `/blog/${post.slug}/`, label: "Article" },
+          ]}
+        />
+        <p class="mt-5 text-eyebrow uppercase tracking-[0.26em] text-gold-300">{blogCategoryLabels[post.data.category]}</p>
+        <h1 class="anim mt-5 font-display text-hero leading-[0.96] text-balance">{post.data.title}</h1>
+        <p class="anim mt-5 text-lg font-light leading-9 text-cream/70">{post.data.description}</p>
+        <div class="anim-stagger mt-8 flex flex-wrap gap-3">
+          <div class="rounded-full border border-cream/10 bg-cream/4 px-4 py-2 text-[0.74rem] uppercase tracking-[0.14em] text-cream/75">
+            {blogCategoryLabels[post.data.category]}
+          </div>
+          <div class="rounded-full border border-gold-500/20 bg-gold-500/10 px-4 py-2 text-[0.74rem] uppercase tracking-[0.14em] text-gold-300">
+            Educational article
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad bg-cream">
+      <div class="site-container max-w-4xl">
+        <div class="rich-copy anim rounded-[32px] border border-warm-gray-200 bg-warm-white p-8 shadow-[0_20px_60px_rgba(0,0,0,0.04)]">
+          <Content />
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad bg-warm-white">
+      <div class="site-container max-w-4xl rounded-[36px] bg-[linear-gradient(180deg,#0d2e22,#11402f)] p-10 text-cream shadow-[0_28px_80px_rgba(0,0,0,0.18)]">
+        <SectionHeader
+          eyebrow="Next step"
+          title="Turn research into a treatment plan"
+          subtitle="Educational content should move naturally into consultation and booking."
+          dark
+          centered={false}
+        />
+        <div class="mt-6">
+          <Button href={bookingUrl} text="Request appointment" external />
+        </div>
+      </div>
+    </section>
+
+    {relatedServices.length > 0 && (
+      <section class="section-pad bg-cream">
+        <div class="site-container">
+          <SectionHeader
+            eyebrow="Related services"
+            title="Continue from education into treatment discovery."
+            subtitle="These cards are driven from blog frontmatter so editorial pages can support service conversion naturally."
+          />
+          <div class="anim-stagger mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {relatedServices.map((service) => (
+              <ServiceCard
+                href={`/services/${service.data.category}/${service.slug}/`}
+                title={service.data.title}
+                description={service.data.shortDescription}
+                price={service.data.price}
+                category={service.data.category}
+                badge={service.data.badge}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>

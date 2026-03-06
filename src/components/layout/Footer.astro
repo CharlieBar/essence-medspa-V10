@@ -1,0 +1,49 @@
+---
+import { bookingUrl, company, navItems, productsUrl, socialLinks } from "../../data/site";
+---
+
+<footer class="relative overflow-hidden bg-emerald-900 text-cream">
+  <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-500/40 to-transparent"></div>
+  <div class="site-container section-pad grid gap-12 lg:grid-cols-[1.2fr_0.7fr_0.7fr_0.8fr]">
+    <div class="max-w-md">
+      <p class="text-eyebrow uppercase tracking-[0.28em] text-gold-300">Essence Medspa</p>
+      <h2 class="mt-4 font-display text-5xl font-normal text-balance">Luxury skin, body, and wellness care with a clinical edge.</h2>
+      <p class="mt-4 text-base font-light leading-8 text-cream/65">
+        Personalized treatments in Chicago designed to restore glow, soften stress, and build long-term confidence.
+      </p>
+    </div>
+
+    <div>
+      <p class="text-sm uppercase tracking-[0.18em] text-gold-300">Explore</p>
+      <div class="mt-5 flex flex-col gap-3">
+        {navItems.map((item) => (
+          <a href={item.href} class="text-sm text-cream/70 transition-colors hover:text-cream">{item.label}</a>
+        ))}
+      </div>
+    </div>
+
+    <div>
+      <p class="text-sm uppercase tracking-[0.18em] text-gold-300">Contact</p>
+      <div class="mt-5 flex flex-col gap-3 text-sm text-cream/70">
+        <a href={company.phoneHref} class="transition-colors hover:text-cream">{company.phone}</a>
+        <a href={`mailto:${company.email}`} class="transition-colors hover:text-cream">{company.email}</a>
+        <p>{company.address}</p>
+      </div>
+    </div>
+
+    <div>
+      <p class="text-sm uppercase tracking-[0.18em] text-gold-300">Book</p>
+      <div class="mt-5 flex flex-col gap-3">
+        <a href={bookingUrl} target="_blank" rel="noreferrer" class="text-sm text-cream/70 transition-colors hover:text-cream">Request appointment</a>
+        <a href={productsUrl} target="_blank" rel="noreferrer" class="text-sm text-cream/70 transition-colors hover:text-cream">Shop products</a>
+        <div class="mt-3 flex gap-4">
+          {socialLinks.map((link) => (
+            <a href={link.href} target="_blank" rel="noreferrer" class="text-xs uppercase tracking-[0.18em] text-gold-200 transition-colors hover:text-gold-300">
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

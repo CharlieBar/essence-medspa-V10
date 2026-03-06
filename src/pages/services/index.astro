@@ -1,0 +1,325 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeader from "../../components/ui/SectionHeader.astro";
+import ServiceCard from "../../components/ui/ServiceCard.astro";
+import Button from "../../components/ui/Button.astro";
+import { bookingUrl, categoryContent, categoryLabels, company, serviceArea, servicesUrl } from "../../data/site";
+import { getConcerns, getPosts, getServices } from "../../lib/content";
+import { breadcrumbSchema, faqSchema, itemListSchema, webpageSchema } from "../../lib/schema";
+
+const services = await getServices();
+const concerns = (await getConcerns()).slice(0, 4);
+const posts = (await getPosts()).slice(0, 3);
+
+const categories = Object.entries(categoryLabels).map(([slug, label]) => {
+  const matches = services.filter((service) => service.data.category === slug);
+  const content = categoryContent[slug];
+
+  return {
+    slug,
+    label,
+    count: matches.length,
+    content,
+    services: matches.slice(0, 3),
+  };
+});
+
+const featuredServices = categories.flatMap((category) => category.services.slice(0, 1));
+const servicesFaqs = [
+  {
+    question: "How should someone browse the Essence services page?",
+    answer:
+      "The strongest path is to start with the category that matches your goal, whether that is skin, injectables, body contouring, massage, or luxury enhancements. From there, each service page gives more specific treatment detail, FAQs, and related recommendations.",
+  },
+  {
+    question: "Does the services page help with local SEO in Chicago?",
+    answer:
+      "Yes. The page works as a central hub for med spa services in Chicago, then passes relevance into the individual category and service pages that target narrower treatment intent and neighborhood-driven search behavior.",
+  },
+  {
+    question: "Why not list everything in one simple directory?",
+    answer:
+      "Large service inventories become hard to navigate when they are treated like a flat catalog. A structured hub creates better user flow, stronger internal linking, and clearer signals for search engines and AI-powered search systems.",
+  },
+];
+
+const hubSchema = [
+  webpageSchema({
+    title: "Med Spa Services in Chicago | Facials, Injectables, Massage, Body Treatments",
+    description:
+      "Browse med spa services in Chicago at Essence Medspa, including facial treatments, injectables, massage therapy, body contouring, and luxury enhancements.",
+    url: "https://www.essence-medspa.com/services/",
+    about: "Med spa services in Chicago",
+  }),
+  breadcrumbSchema([
+    { href: "/", label: "Home" },
+    { href: "/services/", label: "Services" },
+  ]),
+  itemListSchema({
+    title: "Essence Medspa service categories",
+    url: "https://www.essence-medspa.com/services/",
+    items: categories.map((category) => ({
+      name: category.label,
+      url: `https://www.essence-medspa.com/services/${category.slug}/`,
+    })),
+  }),
+  faqSchema(servicesFaqs),
+];
+---
+
+<BaseLayout
+  title="Med Spa Services in Chicago | Facials, Injectables, Massage, Body Treatments"
+  description="Browse med spa services in Chicago at Essence Medspa, including facial treatments, injectables, massage therapy, body contouring, and luxury enhancements."
+  schema={hubSchema}
+>
+  <section class="relative overflow-hidden text-cream mesh-glow">
+    <div class="drift-grid absolute inset-0 opacity-30"></div>
+    <div class="absolute left-[-4rem] top-28 h-44 w-44 rounded-full bg-gold-500/12 blur-3xl float-slow"></div>
+    <div class="absolute right-[-2rem] top-32 h-64 w-64 rounded-full bg-emerald-400/10 blur-3xl float-delay"></div>
+    <div class="site-container section-pad relative grid gap-10 xl:grid-cols-[1.05fr_0.95fr] xl:items-end">
+      <div class="anim">
+        <p class="text-eyebrow uppercase tracking-[0.32em] text-gold-300">Chicago treatment library</p>
+        <h1 class="mt-5 max-w-4xl font-display text-hero leading-[0.9] text-balance">
+          Browse the full Essence menu through curated treatment pillars, not a cold service directory.
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg leading-9 text-cream/74">
+          This hub is designed to help Chicago guests move from a broad goal into the right category, then into the exact treatment page with stronger clarity around fit, tone, and next steps.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <Button href={bookingUrl} text="Request appointment" external />
+          <Button href={servicesUrl} text="Book online" variant="outline" external />
+        </div>
+        <div class="anim-stagger mt-10 grid max-w-3xl gap-4 md:grid-cols-3">
+          <div class="rounded-[26px] border border-cream/10 bg-cream/5 p-6 backdrop-blur-sm">
+            <p class="text-sm uppercase tracking-[0.18em] text-gold-300">Service inventory</p>
+            <p class="mt-4 font-display text-6xl">{services.length}</p>
+            <p class="mt-3 text-sm leading-7 text-cream/68">Live treatment pages structured for local SEO, AI search visibility, and easier booking paths.</p>
+          </div>
+          <div class="rounded-[26px] border border-cream/10 bg-cream/5 p-6 backdrop-blur-sm">
+            <p class="text-sm uppercase tracking-[0.18em] text-gold-300">Service pillars</p>
+            <p class="mt-4 font-display text-6xl">{categories.length}</p>
+            <p class="mt-3 text-sm leading-7 text-cream/68">Facials, advanced aesthetics, massage, body treatments, and luxury enhancements.</p>
+          </div>
+          <div class="rounded-[26px] border border-cream/10 bg-cream/5 p-6 backdrop-blur-sm">
+            <p class="text-sm uppercase tracking-[0.18em] text-gold-300">Local reach</p>
+            <p class="mt-4 font-display text-5xl leading-none">{serviceArea.primaryNeighborhood}</p>
+            <p class="mt-3 text-sm leading-7 text-cream/68">Serving {company.city} guests plus nearby North Side neighborhoods and close-in suburbs.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="anim-stagger grid gap-4">
+        <div class="luxury-panel-dark rounded-[34px] border border-cream/10 p-7">
+          <p class="text-sm uppercase tracking-[0.18em] text-gold-300">How to use this page</p>
+          <h2 class="mt-4 max-w-lg font-display text-5xl leading-none text-balance">
+            Start with the result you want, then move into the right category.
+          </h2>
+          <div class="mt-6 grid gap-3 text-sm leading-7 text-cream/70">
+            <div class="rounded-[20px] border border-cream/8 bg-cream/5 px-4 py-3">Facials for glow, hydration, acne, pigment, and texture support</div>
+            <div class="rounded-[20px] border border-cream/8 bg-cream/5 px-4 py-3">Advanced aesthetics for injectables, regenerative care, and visible rejuvenation</div>
+            <div class="rounded-[20px] border border-cream/8 bg-cream/5 px-4 py-3">Massage and bodywork for recovery, ritual, tension relief, and couples experiences</div>
+            <div class="rounded-[20px] border border-cream/8 bg-cream/5 px-4 py-3">Body treatments and enhancements for contour, tone, and premium visit upgrades</div>
+          </div>
+        </div>
+        <div class="grid gap-4 md:grid-cols-2">
+          <div class="rounded-[30px] bg-cream p-6 text-warm-gray-900 shadow-[0_28px_70px_rgba(0,0,0,0.18)]">
+            <p class="text-sm uppercase tracking-[0.18em] text-gold-500">Luxury without clutter</p>
+            <p class="mt-4 font-display text-4xl leading-none">The service architecture now feels curated, fast, and easier to trust.</p>
+          </div>
+          <div class="rounded-[30px] border border-cream/10 bg-cream/5 p-6 backdrop-blur-sm">
+            <p class="text-sm uppercase tracking-[0.18em] text-gold-300">Chicago fit</p>
+            <p class="mt-4 text-base leading-8 text-cream/74">
+              Built around the way local guests compare facials, injectables, massage, and body treatments before booking.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-gold-500/10 bg-emerald-800/98 py-4 text-cream">
+    <div class="site-container no-scrollbar flex gap-4 overflow-x-auto px-5 md:px-8">
+      {[
+        "Med spa services in Chicago",
+        "Facials, injectables, body contouring, and massage",
+        "Concern-led browsing with local SEO depth",
+        "Luxury add-ons and premium booking paths",
+        "Editorial category pages instead of a generic menu",
+      ].map((item) => (
+        <div class="shrink-0 rounded-full border border-cream/8 bg-cream/4 px-5 py-3 text-[0.76rem] uppercase tracking-[0.16em] text-cream/78">
+          {item}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-pad bg-cream">
+    <div class="site-container">
+      <SectionHeader
+        eyebrow="Browse by category"
+        title="Five service pillars with clearer treatment logic, stronger local relevance, and a more luxury-led feel."
+        subtitle="Each category page now acts as its own curated SEO landing page instead of a basic archive."
+      />
+      <div class="anim-stagger mt-12 grid gap-5 xl:grid-cols-5">
+        {categories.map((category, index) => (
+          <a
+            href={`/services/${category.slug}/`}
+            class:list={[
+              "group overflow-hidden rounded-[30px] border p-6 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_24px_60px_rgba(15,28,20,0.1)]",
+              index % 2 === 0
+                ? "border-warm-gray-200 bg-[linear-gradient(180deg,#fffdfa_0%,#f6eedf_100%)]"
+                : "border-emerald-950/10 bg-[linear-gradient(180deg,#103627_0%,#081510_100%)] text-cream",
+            ]}
+          >
+            <p class:list={["text-[0.7rem] uppercase tracking-[0.18em]", index % 2 === 0 ? "text-gold-500" : "text-gold-300"]}>
+              {category.content.eyebrow}
+            </p>
+            <h2 class:list={["mt-3 font-display text-3xl leading-tight", index % 2 === 0 ? "text-warm-gray-900" : "text-cream"]}>
+              {category.label}
+            </h2>
+            <p class:list={["mt-4 text-sm leading-7", index % 2 === 0 ? "text-warm-gray-700" : "text-cream/70"]}>
+              {category.content.heroDescription}
+            </p>
+            <div class:list={["mt-6 flex items-center justify-between border-t pt-4", index % 2 === 0 ? "border-warm-gray-200" : "border-cream/10"]}>
+              <span class:list={["font-display text-3xl", index % 2 === 0 ? "text-emerald-700" : "text-gold-300"]}>{category.count}</span>
+              <span class:list={["text-[0.75rem] uppercase tracking-[0.14em] transition-transform duration-300 group-hover:translate-x-1", index % 2 === 0 ? "text-gold-500" : "text-gold-300"]}>
+                Explore category -&gt;
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-warm-white">
+    <div class="site-container grid gap-8 xl:grid-cols-[0.78fr_1.22fr]">
+      <div class="anim luxury-panel-dark rounded-[34px] p-8 text-cream">
+        <p class="text-eyebrow uppercase tracking-[0.26em] text-gold-300">Discovery, upgraded</p>
+        <h2 class="mt-4 font-display text-section leading-tight text-balance">
+          The service hub should help a guest self-identify fast, not force them to decode your menu.
+        </h2>
+        <p class="mt-5 text-base leading-8 text-cream/68">
+          The new structure pushes visitors toward the right treatment lane first, then supports them with category pages, service-level FAQs, concern pages, and local content depth.
+        </p>
+        <div class="mt-8 grid gap-3 text-sm text-cream/72">
+          <div class="rounded-[20px] border border-cream/8 bg-cream/5 px-4 py-3">Better internal link distribution into service details</div>
+          <div class="rounded-[20px] border border-cream/8 bg-cream/5 px-4 py-3">Stronger local and AI-search citability through structured page narratives</div>
+          <div class="rounded-[20px] border border-cream/8 bg-cream/5 px-4 py-3">Cleaner UX for first-time visitors comparing broad treatment categories</div>
+        </div>
+      </div>
+      <div class="anim-stagger grid gap-5 md:grid-cols-3">
+        {featuredServices.map((service) => (
+          <ServiceCard
+            href={`/services/${service.data.category}/${service.slug}/`}
+            title={service.data.title}
+            description={service.data.shortDescription}
+            price={service.data.price}
+            duration={service.data.duration}
+            category={service.data.category}
+            badge={service.data.badge}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-emerald-950 text-cream">
+    <div class="site-container">
+      <SectionHeader
+        eyebrow="Popular treatment lanes"
+        title="A faster entry point into what guests usually want to solve first."
+        subtitle="These category summaries create both better scanning behavior and better topical clustering for search."
+        dark
+      />
+      <div class="anim-stagger mt-12 grid gap-6 xl:grid-cols-5">
+        {categories.map((category) => (
+          <div class="rounded-[30px] border border-cream/10 bg-cream/4 p-6 backdrop-blur-sm">
+            <p class="text-[0.7rem] uppercase tracking-[0.18em] text-gold-300">{category.label}</p>
+            <h3 class="mt-3 font-display text-4xl leading-tight text-cream">{category.content.introTitle}</h3>
+            <ul class="mt-5 space-y-3 text-sm leading-7 text-cream/70">
+              {category.content.idealFor.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <a href={`/services/${category.slug}/`} class="mt-6 inline-flex text-[0.75rem] uppercase tracking-[0.14em] text-gold-300">
+              Open category -&gt;
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-cream">
+    <div class="site-container grid gap-8 xl:grid-cols-[1.05fr_0.95fr]">
+      <div class="anim">
+        <SectionHeader
+          eyebrow="Services and concerns"
+          title="The service hub now distributes authority into the concern cluster, not just into treatment pages."
+          subtitle="That matters for users who search by problem first and for AI systems looking for clearer treatment-to-concern relationships."
+          centered={false}
+        />
+        <div class="mt-8 grid gap-4 sm:grid-cols-2">
+          {concerns.map((concern) => (
+            <a href={`/concerns/${concern.slug}/`} class="rounded-[26px] border border-warm-gray-200 bg-warm-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-card">
+              <p class="text-[0.7rem] uppercase tracking-[0.18em] text-gold-500">Concern</p>
+              <h3 class="mt-3 font-display text-3xl text-warm-gray-900">{concern.data.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-warm-gray-700">{concern.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+      <div class="anim luxury-panel rounded-[34px] p-8 text-warm-gray-900">
+        <p class="text-eyebrow uppercase tracking-[0.26em] text-gold-500">Local search support</p>
+        <h2 class="mt-4 font-display text-5xl leading-tight text-balance">Built for Chicago guests comparing med spa options by treatment, concern, and level of luxury.</h2>
+        <p class="mt-5 text-base leading-8 text-warm-gray-700">
+          The hub now creates clearer relevance around med spa services in {company.city}, while category pages support narrower searches around injectables, facials, massage therapy, body treatments, and spa enhancements.
+        </p>
+        <p class="mt-5 text-sm leading-7 text-warm-gray-700">
+          Local relevance also extends into nearby neighborhoods like {serviceArea.neighborhoods.slice(0, 4).join(", ")}, plus adjacent suburbs such as {serviceArea.suburbs.slice(0, 4).join(", ")}.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-warm-white">
+    <div class="site-container grid gap-8 xl:grid-cols-[0.88fr_1.12fr]">
+      <div class="anim rounded-[34px] border border-warm-gray-200 bg-[linear-gradient(160deg,#fffdfa,#f4ebdd)] p-8 shadow-[0_24px_60px_rgba(15,28,20,0.05)]">
+        <p class="text-eyebrow uppercase tracking-[0.26em] text-gold-500">From the journal</p>
+        <h2 class="mt-4 font-display text-section leading-tight">Supporting content now has stronger places to link back into the service architecture.</h2>
+        <p class="mt-5 text-base leading-8 text-warm-gray-700">
+          The service hub does more than list treatments. It gives educational content cleaner destinations for internal links, which improves both UX and long-tail SEO.
+        </p>
+      </div>
+      <div class="anim-stagger grid gap-5 md:grid-cols-3">
+        {posts.map((post) => (
+          <a href={`/blog/${post.slug}/`} class="rounded-[28px] border border-warm-gray-200 bg-cream p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-[0_24px_60px_rgba(15,28,20,0.08)]">
+            <p class="text-[0.7rem] uppercase tracking-[0.18em] text-gold-500">{post.data.category.replaceAll("-", " ")}</p>
+            <h3 class="mt-3 font-display text-3xl leading-tight text-warm-gray-900">{post.data.title}</h3>
+            <p class="mt-4 text-sm leading-7 text-warm-gray-700">{post.data.description}</p>
+            <span class="mt-6 inline-flex text-[0.75rem] uppercase tracking-[0.14em] text-emerald-700">Read article -&gt;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-cream">
+    <div class="site-container">
+      <SectionHeader
+        eyebrow="Services FAQ"
+        title="Questions guests ask before they ever land on a treatment page."
+        subtitle="This section gives the hub stronger direct-answer value for both human visitors and AI-powered search systems."
+      />
+      <div class="anim-stagger mt-12 grid gap-5 lg:grid-cols-3">
+        {servicesFaqs.map((item) => (
+          <div class="rounded-[28px] border border-warm-gray-200 bg-warm-white p-7 shadow-[0_18px_40px_rgba(15,28,20,0.04)]">
+            <h3 class="font-display text-3xl leading-tight text-warm-gray-900">{item.question}</h3>
+            <p class="mt-4 text-sm leading-7 text-warm-gray-700">{item.answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

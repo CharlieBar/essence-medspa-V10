@@ -1,0 +1,110 @@
+---
+import { bookingUrl, company, navItems } from "../../data/site";
+
+const pathname = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 border-b border-cream/10 bg-emerald-900/90 backdrop-blur-xl">
+  <div class="site-container flex items-center justify-between gap-6 px-5 py-4 md:px-8">
+    <a href="/" class="flex items-center gap-3">
+      <div class="flex h-12 w-12 items-center justify-center rounded-full border border-gold-500/40 bg-[radial-gradient(circle_at_top,rgba(212,185,106,0.22),rgba(212,185,106,0.05))] font-display text-xl text-gold-200 shadow-[0_0_0_1px_rgba(212,185,106,0.08)]">
+        E
+      </div>
+      <div>
+        <p class="font-display text-2xl leading-none text-cream">Essence</p>
+        <p class="mt-1 text-[0.62rem] uppercase tracking-[0.3em] text-gold-300/80">
+          Medspa & Wellness
+        </p>
+      </div>
+    </a>
+
+    <nav class="hidden items-center gap-2 rounded-full border border-cream/10 bg-cream/5 p-1.5 shadow-[0_18px_40px_rgba(0,0,0,0.14)] md:flex xl:gap-2">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class:list={[
+            "nav-link-shadow rounded-full px-4 py-2.5 text-[0.76rem] font-medium uppercase tracking-[0.14em] transition-all duration-300 xl:text-[0.8rem]",
+            pathname === item.href
+              ? "bg-gradient-to-r from-gold-500/22 to-gold-300/14 text-cream shadow-[0_10px_20px_rgba(0,0,0,0.18)]"
+              : "text-cream/84 hover:bg-cream/10 hover:text-cream",
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="hidden items-center gap-4 md:flex">
+      <a href={company.phoneHref} class="hidden text-sm text-cream/78 transition-colors hover:text-cream xl:block">
+        {company.phone}
+      </a>
+      <a
+        href={bookingUrl}
+        target="_blank"
+        rel="noreferrer"
+        class="inline-flex items-center gap-2 rounded-full bg-gold-500 px-5 py-3 text-[0.72rem] font-medium uppercase tracking-[0.14em] text-emerald-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold-300 xl:px-6 xl:text-[0.8rem]"
+      >
+        Book now <span aria-hidden="true">-&gt;</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="border-t border-cream/8 md:hidden">
+    <div class="site-container px-5 py-3">
+      <button
+        type="button"
+        class="flex w-full items-center justify-between rounded-[22px] border border-cream/10 bg-cream/5 px-4 py-3 text-left text-[0.78rem] font-medium uppercase tracking-[0.16em] text-cream"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-site-menu"
+      >
+        Menu
+        <span aria-hidden="true" data-menu-icon>+</span>
+      </button>
+      <div id="mobile-site-menu" class="hidden pt-3" data-menu-panel>
+        <nav class="grid gap-2">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              class:list={[
+                "rounded-[20px] border px-4 py-3 text-[0.78rem] uppercase tracking-[0.14em] transition-all duration-300",
+                pathname === item.href
+                  ? "border-gold-500/40 bg-gold-500/12 text-gold-200"
+                  : "border-cream/10 bg-cream/5 text-cream/88 hover:border-gold-400/30",
+              ]}
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href={bookingUrl}
+            target="_blank"
+            rel="noreferrer"
+            class="mt-1 rounded-[20px] bg-gold-500 px-4 py-3 text-center text-[0.78rem] font-medium uppercase tracking-[0.14em] text-emerald-900"
+          >
+            Book now
+          </a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  const setupHeaderMenu = () => {
+    const toggle = document.querySelector("[data-menu-toggle]");
+    const panel = document.querySelector("[data-menu-panel]");
+    const icon = document.querySelector("[data-menu-icon]");
+    if (!toggle || !panel || !icon) return;
+
+    toggle.addEventListener("click", () => {
+      const isOpen = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!isOpen));
+      panel.classList.toggle("hidden", isOpen);
+      icon.textContent = isOpen ? "+" : "-";
+    });
+  };
+
+  setupHeaderMenu();
+  document.addEventListener("astro:after-swap", setupHeaderMenu);
+</script>

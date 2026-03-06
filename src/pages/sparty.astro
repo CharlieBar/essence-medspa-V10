@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeader from "../components/ui/SectionHeader.astro";
+import Button from "../components/ui/Button.astro";
+import { bookingUrl, company } from "../data/site";
+---
+
+<BaseLayout
+  title="SPArty Events | Essence Medspa Chicago"
+  description="Plan a private SPArty event at Essence Medspa in Chicago for bridal groups, birthdays, and celebration wellness experiences."
+>
+  <section class="section-pad bg-cream">
+    <div class="site-container">
+      <SectionHeader
+        eyebrow="Private events"
+        title="SPArty experiences for groups who want celebration with a beauty and wellness angle."
+        subtitle="This page creates a clear landing spot for bridal, birthday, and private event inquiries without mixing that messaging into the standard booking flow."
+      />
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+        {[
+          ["Bridal groups", "Plan glow-focused treatments and prep experiences ahead of showers, bachelorettes, or wedding weekends."],
+          ["Birthday rituals", "Position facials, wellness treatments, or spa-style experiences as a more memorable celebration format."],
+          ["Private inquiries", `Custom event planning can route through the studio directly at ${company.phone} or by email.`],
+        ].map(([title, copy]) => (
+          <div class="anim gold-top-border rounded-[28px] border border-warm-gray-200 bg-warm-white p-8">
+            <h2 class="font-display text-4xl">{title}</h2>
+            <p class="mt-4 text-sm font-light leading-7 text-warm-gray-500">{copy}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-10 text-center">
+        <Button href={bookingUrl} text="Start planning" external />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

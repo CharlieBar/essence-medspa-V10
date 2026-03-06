@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/ui/Button.astro";
+import { bookingUrl, company, servicesUrl } from "../data/site";
+---
+
+<BaseLayout
+  title="Contact Essence Medspa | Book Your Chicago Appointment"
+  description="Contact Essence Medspa in Chicago for appointments, directions, and treatment inquiries."
+>
+  <section class="section-pad bg-emerald-900 text-cream">
+    <div class="site-container grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+      <div class="anim">
+        <p class="text-eyebrow uppercase tracking-[0.28em] text-gold-300">Contact and booking</p>
+        <h1 class="mt-5 font-display text-hero leading-[0.96] text-balance">Plan your visit with clear booking steps and direct studio contact.</h1>
+        <p class="mt-5 text-lg font-light leading-9 text-cream/70">
+          Booking currently routes through Vagaro. Use the direct link for services and appointment times, or contact the studio for guidance on choosing the right treatment.
+        </p>
+      </div>
+      <div class="anim grid gap-5 sm:grid-cols-2">
+        <div class="rounded-[28px] bg-cream p-7 text-warm-gray-900">
+          <p class="text-sm uppercase tracking-[0.16em] text-gold-500">Call</p>
+          <a href={company.phoneHref} class="mt-4 block font-display text-4xl">{company.phone}</a>
+          <p class="mt-4 text-sm font-light leading-7 text-warm-gray-500">Best for treatment questions, scheduling help, and pre-visit coordination.</p>
+        </div>
+        <div class="rounded-[28px] border border-cream/10 bg-cream/5 p-7">
+          <p class="text-sm uppercase tracking-[0.16em] text-gold-300">Email</p>
+          <a href={`mailto:${company.email}`} class="mt-4 block break-all font-display text-3xl text-cream">{company.email}</a>
+          <p class="mt-4 text-sm font-light leading-7 text-cream/65">Use email for product questions, event inquiries, and detailed requests.</p>
+        </div>
+        <div class="rounded-[28px] border border-cream/10 bg-cream/5 p-7 sm:col-span-2">
+          <p class="text-sm uppercase tracking-[0.16em] text-gold-300">Visit us</p>
+          <h2 class="mt-4 font-display text-4xl text-balance">{company.address}</h2>
+          <p class="mt-4 max-w-2xl text-sm font-light leading-7 text-cream/65">
+            The location supports neighborhood and near-me SEO targeting while still feeling like a destination experience.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-4">
+            <Button href={bookingUrl} text="Request appointment" external />
+            <Button href={servicesUrl} text="Book online" variant="outline" external />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
